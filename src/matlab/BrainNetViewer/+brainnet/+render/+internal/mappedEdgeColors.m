@@ -4,13 +4,9 @@ values=double(values(:));
 if ~isreal(values) || any(~isfinite(values))
     error('BNV:EdgeColor:InvalidValues','Mapped edge weights must be real and finite.');
 end
-if isempty(values), colors=zeros(0,3); return; end
 if string(settings.mapped_value_mode)=="absolute", values=abs(values); end
-limits=settings.color_limits;
-if isempty(limits), limits=[min(values) max(values)]; end
-if ~isreal(limits) || numel(limits)~=2 || any(~isfinite(limits)) || limits(1)>limits(2)
-    error('BNV:EdgeColor:InvalidRange','Edge color limits must be finite and ordered.');
-end
+[values,limits,~]=brainnet.render.internal.mappedDomain(values,settings.color_limits);
+if isempty(values), colors=zeros(0,3); return; end
 if limits(1)==limits(2)
     indices=repmat(64,size(values));
 else

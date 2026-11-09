@@ -62,6 +62,13 @@ classdef MatlabBatchRenderer < handle
                 end
                 boundary=brainnet.render.internal.configuredBoundary(prepared,boundarySettings);
             end
+            nodeDomain=renderOptions.section('node');edgeDomain=renderOptions.section('edge');
+            if string(nodeDomain.color_mode)=="mapped"
+                brainnet.render.internal.mappedDomain(prepared.NodeModules,nodeDomain.color_limits);
+            end
+            if string(edgeDomain.color_mode)=="mapped"
+                brainnet.render.internal.mappedEdgeColors(prepared.EdgeValues,edgeDomain);
+            end
             obj.closeActiveFigure();
 
             globalSettings = renderOptions.section("global");
@@ -1016,7 +1023,7 @@ classdef MatlabBatchRenderer < handle
         function colors = edgeColors(~, prepared, settings, nodeSettings)
             count = prepared.EdgeCount;
             colors = repmat(settings.color, count, 1);
-            if count == 0 && string(settings.color_mode)~="custom"
+            if count == 0 && ~ismember(string(settings.color_mode),["custom","mapped"])
                 return;
             end
             values = prepared.EdgeValues(:);
@@ -1044,25 +1051,17 @@ classdef MatlabBatchRenderer < handle
         end
 
         function colors = mapColors(obj, values, mapName, limits)
-            values = double(values(:));
-            if isempty(values)
-                colors = zeros(0, 3);
-                return;
-            end
+            [values,limits,~]=brainnet.render.internal.mappedDomain(values,limits);
+            if isempty(values), colors=zeros(0,3); return; end
             map = obj.namedColormap(mapName, 256);
-            if isempty(limits)
-                finiteValues = values(isfinite(values));
-                if isempty(finiteValues)
-                    limits = [0 1];
-                else
-                    limits = [min(finiteValues) max(finiteValues)];
-                end
-            end
             if limits(2) <= limits(1)
                 indices = ones(size(values));
             else
                 indices = 1 + round((size(map, 1) - 1) * ...
                     (values - limits(1)) / (limits(2) - limits(1)));
+            end
+            if any(~isfinite(indices))
+                error('BNV:MappedColor:InvalidRange','Mapped color values overflowed; rescale values and limits.');
             end
             indices = min(max(indices, 1), size(map, 1));
             colors = map(indices, :);

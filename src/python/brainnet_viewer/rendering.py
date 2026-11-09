@@ -33,14 +33,68 @@ def _prepare_raster_capture(plotter):
         plotter.render_window.MakeCurrent()
         plotter.render_window.Render()
 
-def mapped_colors(values, name, limits):
-    if len(limits): low, high = limits
-    elif len(values): low, high = float(np.min(values)), float(np.max(values))
-    else: low, high = 0., 1.
+def mapped_domain(values, limits):
+    """Validate continuous Node/Edge domains, including direct API calls."""
+    raw = np.asarray(values)
+    bounds = np.asarray(limits)
+    if (raw.ndim != 1 or np.iscomplexobj(raw) or
+            bounds.ndim != 1 or bounds.size not in (0, 2) or np.iscomplexobj(bounds)):
+        raise ValueError("Mapped colors need real values and two ordered limits.")
+    try:
+        values = raw.astype(float)
+        bounds = bounds.astype(float)
+    except (TypeError, ValueError) as error:
+        raise ValueError("Mapped colors need numeric values and limits.") from error
+    if not np.isfinite(values).all() or not np.isfinite(bounds).all():
+        raise ValueError("Mapped colors need finite values and limits.")
+    if bounds.size and bounds[0] > bounds[1]:
+        raise ValueError("Mapped color limits are reversed.")
+    if not values.size:
+        return values, None, "no_data"
+    low, high = bounds if bounds.size else (values.min(), values.max())
+    if low == high:
+        if np.any(values != low):
+            raise ValueError("Equal color limits cannot represent different values.")
+        return values, [float(low), float(high)], "constant"
+    with np.errstate(over="ignore"):
+        if not np.isfinite(high-low):
+            raise ValueError("Mapped color range overflowed; rescale values and limits.")
+    return values, [float(low), float(high)], "continuous"
+
+
+def mapped_colors(values, name, limits, *, role="node"):
+    values, domain, status = mapped_domain(values, limits)
+    if role not in ("node", "edge"):
+        raise ValueError("Mapped color role must be node or edge.")
     table = palette(name)
-    if high <= low: return np.tile(table[0],(len(values),1))
-    indices = np.clip(np.floor((values-low)/(high-low)*255+.5),0,255).astype(int)
+    if status == "no_data": return np.empty((0, 3))
+    if status == "constant":
+        return np.tile(table[-1 if role == "edge" else 0], (len(values), 1))
+    low, high = domain
+    with np.errstate(over="ignore", invalid="ignore"):
+        scaled = (values-low)/(high-low)
+    if not np.isfinite(scaled).all():
+        raise ValueError("Mapped color values overflowed; rescale values and limits.")
+    indices = np.clip(np.floor(scaled*255+.5),0,255).astype(int)
     return table[indices]
+
+
+def mapped_legend(values, name, limits, *, role):
+    values, domain, status = mapped_domain(values, limits)
+    if status == "no_data": return None
+    if status == "constant":
+        color = mapped_colors(values[:1], name, limits, role=role)
+        return (role.title(), color, domain, [f"{domain[0]:g} (constant)"])
+    return (role.title(), palette(name), domain, None)
+
+
+def validate_mapped_domains(nodes, values, settings):
+    node, edge = settings["node"], settings["edge"]
+    if nodes is not None and node["color_mode"] == "mapped":
+        mapped_domain(nodes.modules, node["color_limits"])
+    if edge["color_mode"] == "mapped":
+        shown = np.abs(values) if edge["mapped_value_mode"] == "absolute" else values
+        mapped_domain(shown, edge["color_limits"])
 
 
 def module_colors(modules, name):
@@ -182,6 +236,7 @@ def prepare(paths, settings):
     if surface and settings["surface"]["color_mode"]=="vertex-rgb" and len(settings["surface"]["vertex_colors"]):
         if settings["surface"]["vertex_colors_mesh_sha256"]!=geometry_signature(surface.points,surface.faces): raise ValueError("Vertex RGB is unbound or belongs to different ordered geometry.")
     if content_hashes(paths) != hashes: raise ValueError("An input or its external data changed while being read. Reload the files.")
+    validate_mapped_domains(nodes, values, settings)
     return Prepared(surface,nodes,matrix,mapped,rois,pairs,values,settings,hemispheres(surface) if surface else None,
                     boundary,transform,hashes,{role:Path(path).resolve() for role,path in paths.items()},tuple(diagnostics))
 
@@ -255,6 +310,7 @@ class SceneRenderer:
         self.plotter.render_window.AddRenderer(self.annotations)
 
     def render(self, prepared, *, orientation_labels=True):
+        validate_mapped_domains(prepared.nodes, prepared.edge_values, prepared.settings)
         # Check glyph coverage before clearing a previously valid canvas.
         font_for_strings([prepared.settings['image']['title']], bold=True)
         font_for_strings([prepared.settings['image']['colorbar_label']])
@@ -674,7 +730,7 @@ class SceneRenderer:
             if len(np.unique(nodes.modules))>20: raise ValueError("Node Module edge coloring supports up to 20 modules.")
             module=module_colors(nodes.modules,node["colormap"]); colors=np.tile(edge["inter_module_color"],(len(pairs),1))
             same=nodes.modules[pairs[:,0]]==nodes.modules[pairs[:,1]]; colors[same]=module[pairs[same,0]]
-        elif mode=="mapped": colors=mapped_colors(np.abs(values) if edge["mapped_value_mode"]=="absolute" else values,edge["colormap"],edge["color_limits"])
+        elif mode=="mapped": colors=mapped_colors(np.abs(values) if edge["mapped_value_mode"]=="absolute" else values,edge["colormap"],edge["color_limits"],role="edge")
         elif mode=="threshold": colors=np.where(((np.abs(values) if edge["threshold_value_mode"]=="absolute" else values)>edge["color_threshold"])[:,None],edge["color_high"],edge["color_low"])
         elif mode=="length": colors=np.where((lengths>=edge["length_threshold"])[:,None],edge["color_high"],edge["color_low"])
         elif mode=="custom": colors=custom_edge_colors(edge["custom_color"],edge["colormap"],nodes.positions,pairs)
@@ -721,8 +777,8 @@ class SceneRenderer:
             node, edge = settings["node"], settings["edge"]
             if node["color_mode"] == "mapped":
                 values = prepared.nodes.modules
-                limits = node["color_limits"] or [float(values.min()), float(values.max())]
-                entries.append(("Node", palette(node["colormap"]), limits, None))
+                entry = mapped_legend(values, node["colormap"], node["color_limits"], role="node")
+                if entry is not None: entries.append(entry)
             elif node["color_mode"] in ("modular", "custom", "module", "modules"):
                 labels = np.unique(prepared.nodes.modules)
                 entries.append(("Module", module_colors(labels, node["colormap"]), [0, max(1, len(labels)-1)], labels))
@@ -732,8 +788,8 @@ class SceneRenderer:
             if edge["color_mode"] == "mapped" and len(prepared.edge_values):
                 values = prepared.edge_values
                 if edge["mapped_value_mode"] == "absolute": values = np.abs(values)
-                limits = edge["color_limits"] or [float(values.min()), float(values.max())]
-                entries.append(("Edge", palette(edge["colormap"]), limits, None))
+                entry = mapped_legend(values, edge["colormap"], edge["color_limits"], role="edge")
+                if entry is not None: entries.append(entry)
             elif edge["color_mode"] in ("threshold","length") and len(prepared.edge_values):
                 threshold = edge["color_threshold"] if edge["color_mode"]=="threshold" else edge["length_threshold"]
                 basis = "Length" if edge["color_mode"]=="length" else "Absolute value" if edge["threshold_value_mode"]=="absolute" else "Value"
