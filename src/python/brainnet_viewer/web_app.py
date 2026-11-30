@@ -786,7 +786,10 @@ def create_app(server=None, workspace=None):
     from .web_parity import WebNavigation
     navigation=WebNavigation(state,workspace,lambda:view.update())
     from .web_help import prepare_help
-    state.help_available=prepare_help(server,workspace)
+    help_issues=[]
+    state.help_available=prepare_help(server,workspace,issues=help_issues)
+    state.help_warning=('Some bundled help pages are unavailable.'
+                        if state.help_available and help_issues else '')
     @state.change('legacy_files','legacy_trusted')
     def legacy_changed(**_): legacy_review()
     @state.change('legacy_open')

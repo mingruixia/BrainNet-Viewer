@@ -56,13 +56,61 @@ def render_page(text,source,root):
     return '<!doctype html><meta charset="utf-8"><meta name="viewport" content="width=device-width"><title>BrainNet Viewer Help</title><style>body{max-width:980px;margin:24px auto;padding:0 18px;font:15px/1.55 Arial;color:#10244b}img{max-width:100%;height:auto}table{border-collapse:collapse;width:100%}td{border:1px solid #dce3ef;padding:8px}tr:first-child{font-weight:bold;background:#f5f7fc}pre{white-space:pre-wrap;background:#f5f7fc;padding:12px}a{color:#0754e9}</style><nav><a href="/bnv-help-pages/docs/tutorials/unified/en/index.html">Shared Tutorials</a> · <a href="/bnv-help-assets/docs/manual/en/BrainNet_Viewer_2_Unified_User_Manual_EN.pdf">User Manual (PDF)</a></nav>'+''.join(rows)
 
 
-def prepare_help(server,workspace):
-    root=workspace.root/'documentation'
-    pages=workspace.scratch/'help-pages'; pages.mkdir(exist_ok=True)
-    if root.is_dir():
+def prepare_help(server, workspace, *, issues=None):
+    """Prepare help independently of the application and its rendering state.
+
+    Only help generation/registration is guarded here. Process-level failures
+    still propagate. Diagnostics contain document-relative names, never paths
+    or exception messages from the user's workspace.
+    """
+    import logging
+    import tempfile
+
+    issues = issues if issues is not None else []
+    logger = logging.getLogger(__name__)
+
+    def unavailable(page, error):
+        if isinstance(error, MemoryError):
+            raise error
+        issue = {"page": page, "reason": type(error).__name__}
+        issues.append(issue)
+        logger.warning("Bundled help unavailable: %s (%s)", page, issue["reason"])
+
+    try:
+        root = (workspace.root / 'documentation').resolve()
+        if not root.is_dir():
+            issues.append({"page": "", "reason": "MissingDocumentation"})
+            return False
+        # Fresh pages prevent a failed read from serving an older generated page.
+        pages = Path(tempfile.mkdtemp(prefix='help-pages-', dir=workspace.scratch))
+        prepared = 0
         for source in root.rglob('*.md'):
-            if source.stat().st_size>2*1024*1024: continue
-            output=pages/source.relative_to(root).with_suffix('.html'); output.parent.mkdir(parents=True,exist_ok=True)
-            output.write_text(render_page(source.read_text(encoding='utf-8-sig'),source,root.resolve()),encoding='utf-8')
-        server.enable_module({'serve':{'bnv-help-assets':str(root),'bnv-help-pages':str(pages)}})
-    return root.is_dir()
+            relative = source.relative_to(root)
+            output = pages / relative.with_suffix('.html')
+            try:
+                if source.stat().st_size > 2 * 1024 * 1024:
+                    raise ValueError("Help page exceeds the size limit")
+                html = render_page(source.read_text(encoding='utf-8-sig'), source, root)
+                output.parent.mkdir(parents=True, exist_ok=True)
+                output.write_text(html, encoding='utf-8')
+                prepared += 1
+            except Exception as error:
+                unavailable(relative.as_posix(), error)
+                # A failed page has a readable destination if another page links
+                # to it. These placeholders alone do not make help available.
+                try:
+                    output.parent.mkdir(parents=True, exist_ok=True)
+                    output.write_text(
+                        '<!doctype html><meta charset="utf-8"><title>Help unavailable</title>'
+                        '<p>This help page is unavailable. Please use another help page.</p>',
+                        encoding='utf-8')
+                except Exception as fallback_error:
+                    unavailable(relative.as_posix(), fallback_error)
+        if not prepared:
+            return False
+        server.enable_module({'serve': {
+            'bnv-help-assets': str(root), 'bnv-help-pages': str(pages)}})
+        return True
+    except Exception as error:
+        unavailable("documentation", error)
+        return False

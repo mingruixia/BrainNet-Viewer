@@ -410,6 +410,7 @@ def build_shell(server, workspace, initial, actions):
                             with html.Div(v_if='help_available'):
                                 html.A('Shared Tutorials',href='/bnv-help-pages/docs/tutorials/unified/en/index.html',target='_blank',rel='noopener',classes='mr-3')
                                 html.A('User Manual (PDF)',href='/bnv-help-assets/docs/manual/en/BrainNet_Viewer_2_Unified_User_Manual_EN.pdf',target='_blank',rel='noopener')
+                            html.P('{{ help_warning }}',v_if='help_warning')
                             html.P('Bundled documentation is unavailable.',v_if='!help_available')
                         v3.VBtn('Close',click=f'{key} = false',classes='mt-3')
     return view
