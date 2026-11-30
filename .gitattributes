@@ -7,3 +7,7 @@ resources/atlases/nonhuman/Nencki-Monash/license.txt -text
 resources/atlases/nonhuman/Nencki-Monash/*.nv text eol=lf
 resources/atlases/nonhuman/Nencki-Monash/labels.lh.txt text eol=lf
 resources/atlases/nonhuman/Allen-CCFv3/*.nv text eol=lf
+resources/atlases/human/**/*.nv text eol=lf
+resources/atlases/nonhuman/**/*.nv text eol=lf
+resources/atlases/human/**/LICENSE-*.txt -text
+resources/atlases/nonhuman/NMT31Sym/LICENSE-NMT31Sym.txt -text

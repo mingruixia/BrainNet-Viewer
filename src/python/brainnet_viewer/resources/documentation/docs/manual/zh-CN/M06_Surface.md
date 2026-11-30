@@ -25,6 +25,10 @@ Apply提交并渲染；已载入的Scene或预设保留自身显式值，除非�
 
 使用真实历史AAL衍生顶点标签、**Automatic**边界及二值掩码导出，可参见[教程04](../../tutorials/zh-CN/04_Vertex_Maps_and_Boundaries.md)。图谱ID是类别，不是效应量。使用该标签表时须保持与原配平滑曲面的顶点顺序一致；图谱确切版本、投影方法和空间配准仍须核对。
 
+## 选择标准曲面
+
+[标准脑曲面目录](https://github.com/mingruixia/BrainNet-Viewer/blob/master/resources/atlases/REFERENCE_SURFACES.md)按物种和模板列出下载入口。显示节点或叠加体图时请核对解剖空间，显示逐顶点数据时还须核对顶点顺序。使用 SUIT 小脑展开图时，请加载与 SUIT 顶点对应的数据，并选择顶视图。
+
 ## 显示 Nencki–Monash 狨猴图谱
 
 从[非人脑曲面资源](https://github.com/mingruixia/BrainNet-Viewer/tree/master/resources/atlases/nonhuman)下载 `midthickness.lh.nv` 和 `labels.lh.txt`。曲面覆盖左半球。文本每行是一个皮层区编号，行序与曲面顶点顺序一致。

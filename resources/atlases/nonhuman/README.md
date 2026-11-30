@@ -1,5 +1,7 @@
 # Non-human brain surfaces
 
+The [reference surface catalogue](../REFERENCE_SURFACES.md) covers all species. This collection also includes the [NMT v2 rhesus macaque midthickness mesh](NMT31Sym/README.md) and the [Waxholm Space rat whole-brain outline](WHS-SD-Rat/README.md).
+
 ## Common marmoset · Nencki–Monash
 
 The [left cortical midthickness surface](Nencki-Monash/midthickness.lh.nv) and [matching area IDs](Nencki-Monash/labels.lh.txt) are ready to open in BrainNet Viewer. In **Data Sources**, add the mesh under **Surface Mesh** and the text file under **Surface Map**, then select **Validate and Load**. Use **Single View**, choose **Scalar Map** under **Visualization Settings → Surface**, and click **Apply**. **Automatic** boundaries outline areas. See the [English](../../../docs/manual/en/M06_Surface.md) or [Chinese manual](../../../docs/manual/zh-CN/M06_Surface.md).

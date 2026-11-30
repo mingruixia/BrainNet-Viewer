@@ -39,6 +39,10 @@ Inspect treats input coordinates as already in the relevant MNI-like space. It d
 
 The bundled AAL/Brodmann lookup resources support the [AAL vertex-map exercise](../../tutorials/en/04_Vertex_Maps_and_Boundaries.md). A successful lookup does not prove spatial registration.
 
+## Choose a reference surface
+
+The [surface catalogue](https://github.com/mingruixia/BrainNet-Viewer/blob/master/resources/atlases/REFERENCE_SURFACES.md) lists human and animal templates. Match the anatomical space for coordinates and volume overlays, and the vertex order for surface maps. For the SUIT cerebellar flatmap, load a SUIT vertex map and choose the superior view.
+
 ## Display the Nencki–Monash marmoset atlas
 
 Download `midthickness.lh.nv` and `labels.lh.txt` from the [non-human surface library](https://github.com/mingruixia/BrainNet-Viewer/tree/master/resources/atlases/nonhuman). The mesh represents the left hemisphere. Each line of the text file gives the cortical area ID of the corresponding vertex.

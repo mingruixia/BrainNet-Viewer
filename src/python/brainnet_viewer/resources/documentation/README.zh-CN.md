@@ -34,7 +34,7 @@ Python要求3.11或更新版本；Docker镜像内置Python 3.12。
 AAL90体积和顶点标签位于源码/MATLAB包根目录的`resources/atlases/AAL90/`；
 Python/Docker资源库中对应`atlases/AAL90/`。Inspect基于MNI类空间查询
 AAL/Brodmann；使用个人数据前确认配准与坐标对应。界面为英文，
-软件也支持其他物种的数据。[非人脑曲面资源](https://github.com/mingruixia/BrainNet-Viewer/tree/master/resources/atlases/nonhuman)提供狨猴 Nencki–Monash 左半球皮层的 BrainNet `.nv` 曲面和配套顶点标签。三版的加载步骤见[曲面手册](docs/manual/zh-CN/M06_Surface.md)。
+[标准脑曲面资源库](https://github.com/mingruixia/BrainNet-Viewer/blob/master/resources/atlases/REFERENCE_SURFACES.md)提供人脑大脑皮层和小脑模板、猕猴与狨猴皮层曲面，以及小鼠和大鼠的全脑外轮廓。请按研究数据的空间选择模板，加载步骤见[曲面手册](docs/manual/zh-CN/M06_Surface.md)。
 
 Web 本机模式使用一个共享会话，适合受信任用户在个人电脑上运行。
 随附启动器会实际测试GPU绘图，可用时选择GPU，否则使用CPU；容器需获分配GPU设备。未分配GPU的Compose配置使用CPU。
