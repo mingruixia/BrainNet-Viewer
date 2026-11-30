@@ -22,10 +22,13 @@ Credit the Marmoset Brain Connectivity Atlas ([atlas](https://www.marmosetbrain.
 | `midthickness.lh.nv` | `181f2b1693350269f7182a2a336ddcc70b477b8ed6306871b9203af999986034` |
 | `midthickness.lh.surf.gii` | `65922e5683efea55480fa9090790fc44e607da803762d55dc26b0dff987f4ac4` |
 
-## Mouse and macaque resources available from their providers
+## Mouse · Allen CCFv3
+
+The [whole-brain surface in BrainNet NV format](Allen-CCFv3/Allen_CCFv3_2017_root997_RASmm.nv) is the boundary of structure 997 (root) from the Allen 2017 annotation. The mesh uses RAS axes in millimetres and retains the Allen template origin. To overlay Allen points given in PIR micrometres, use `(z, -x, -y) / 1000`. Use **Single View** or **Overview** to display the intact surface. See the [coordinate and source notes](Allen-CCFv3/README.zh-CN.md) and the [Allen Institute terms](https://alleninstitute.org/legal/terms-of-use).
+
+## Macaque resources available from their providers
 
 | Reference | Format and source |
 | --- | --- |
-| Allen Mouse CCFv3 | The [AllenSDK reference space API](https://alleninstitute.github.io/AllenSDK/allensdk.api.queries.reference_space_api.html) supplies structure boundaries as Wavefront OBJ meshes. Record the structure ID, annotation release, axes and units when using a mesh. [Allen Institute terms](https://alleninstitute.org/legal/terms-of-use). |
 | Macaque F99 | BALSA provides native midthickness GIFTI surfaces for the [left](https://balsa.wustl.edu/file/v8x21) and [right](https://balsa.wustl.edu/file/pk30j) hemispheres. For the vertexwise gradient maps from Ma et al., use their matching [BrainNet F99 surface (.nv)](https://github.com/sofia1423/cortical-gradients-anchoring/blob/main/data/BrainMesh_Monkey_F99.nv). |
 | Macaque M132 | [Markov et al., Fig. 1](https://doi.org/10.1093/cercor/bhs270) show the native left-hemisphere atlas and its transfer to F99. Select the reference matching the data: [native M132](https://sba.incf.org/macaque/MERetal14) or [M132 on F99](https://sba.incf.org/macaque/MERetal14_on_F99). |
