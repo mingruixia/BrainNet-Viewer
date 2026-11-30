@@ -24,3 +24,12 @@ Apply提交并渲染；已载入的Scene或预设保留自身显式值，除非�
 体映射算法、正负值/阈值及ROI绘制位于 **Volume** 分类，区别于Surface标量色图，将在M09说明。图像看起来合理并不证明网格与体数据已配准；解剖解释前须核对空间。
 
 使用真实历史AAL衍生顶点标签、**Automatic**边界及二值掩码导出，可参见[教程04](../../tutorials/zh-CN/04_Vertex_Maps_and_Boundaries.md)。图谱ID是类别，不是效应量。使用该标签表时须保持与原配平滑曲面的顶点顺序一致；图谱确切版本、投影方法和空间配准仍须核对。
+
+## 显示 Nencki–Monash 狨猴图谱
+
+从[非人脑曲面资源](https://github.com/mingruixia/BrainNet-Viewer/tree/master/resources/atlases/nonhuman)下载 `midthickness.lh.nv` 和 `labels.lh.txt`。曲面覆盖左半球。文本每行是一个皮层区编号，行序与曲面顶点顺序一致。
+
+1. 在 **Data Sources** 中，通过 **Surface Mesh → Add** 加载 `.nv`，通过 **Surface Map → Add** 加载 `.txt`，再点击 **Validate and Load**。
+2. 选择 **Single View**，在 **Visualization Settings → Surface** 中将 **Color Mode** 设为 **Scalar Map**。如需勾画分区边界，将 **Boundary** 设为 **Automatic**，然后点击 **Apply**。
+
+编号表示皮层区类别。画布使用当前选择的曲面色图，分区名称和图谱原配色可在 `labels.lh.label.gii` 的标签表中查到。叠加其他数据时，请使用同一 Nencki–Monash 模板空间。

@@ -46,6 +46,8 @@ Brainnetome246. AAL90 volume and vertex-label inputs are in
 registration and coordinate correspondence for your own data. The application
 interface is English and is not restricted to human-brain data.
 
+The [non-human surface library](https://github.com/mingruixia/BrainNet-Viewer/tree/master/resources/atlases/nonhuman) includes the Nencki–Monash left marmoset cortex in BrainNet `.nv` format with matching vertex labels. The [surface manual](docs/manual/en/M06_Surface.md) explains how to display the atlas in all three editions.
+
 The local Web mode has one shared session and is intended for a trusted user on a
 private local computer. The supplied launchers test GPU rendering and select
 the GPU when available, otherwise the CPU. GPU devices must be allocated to the

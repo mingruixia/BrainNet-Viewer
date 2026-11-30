@@ -38,3 +38,12 @@ Click **Inspect**, then click a displayed **surface vertex or node**. A compact 
 Inspect treats input coordinates as already in the relevant MNI-like space. It does not register data, apply transforms or verify alignment. Native-space, animal or unregistered inputs may produce plausible but incorrect labels. Verify coordinates before anatomical interpretation. See [Inspect limits](../../documentation/Scene_Inspection.en.md).
 
 The bundled AAL/Brodmann lookup resources support the [AAL vertex-map exercise](../../tutorials/en/04_Vertex_Maps_and_Boundaries.md). A successful lookup does not prove spatial registration.
+
+## Display the Nencki–Monash marmoset atlas
+
+Download `midthickness.lh.nv` and `labels.lh.txt` from the [non-human surface library](https://github.com/mingruixia/BrainNet-Viewer/tree/master/resources/atlases/nonhuman). The mesh represents the left hemisphere. Each line of the text file gives the cortical area ID of the corresponding vertex.
+
+1. In **Data Sources**, use **Surface Mesh → Add** for the `.nv` file and **Surface Map → Add** for the `.txt` file. Click **Validate and Load**.
+2. Select **Single View**. Under **Visualization Settings → Surface**, choose **Scalar Map** as the color mode. To outline the areas, set **Boundary** to **Automatic**. Click **Apply**.
+
+The numbers identify areas. The display uses the selected surface colormap. For the atlas names and original colors, consult the label table in `labels.lh.label.gii`. Use overlays in the Nencki–Monash template space.

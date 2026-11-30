@@ -1,0 +1,9 @@
+Supplemental Material for the article:
+
+      Histology-Based Average Template of the Marmoset Cortex
+    With Probabilistic Localization of Cytoarchitectural Areas
+        http://marmosetbrain.org/nencki_monash_template
+
+The materials in this archive are licensed under
+a Creative Commons Attribution-ShareAlike 4.0 Unported License
+(https://creativecommons.org/licenses/by-sa/4.0/).

@@ -1,6 +1,6 @@
 # BrainNet Viewer 2.0.0
 
-[English](README.md) · [统一手册](docs/manual/en/index.md) · [统一教程（英文）](docs/tutorials/unified/en/index.md)
+[English](README.md) · [统一手册](docs/manual/zh-CN/index.md) · [统一教程（英文）](docs/tutorials/unified/en/index.md)
 
 BrainNet Viewer用于显示脑曲面、网络、曲面映射和图谱ROI，提供MATLAB桌面版、
 独立Python桌面版和Docker/Web版。三版源码的版本号均为 **2.0.0**。
@@ -34,7 +34,9 @@ Python要求3.11或更新版本；Docker镜像内置Python 3.12。
 AAL90体积和顶点标签位于源码/MATLAB包根目录的`resources/atlases/AAL90/`；
 Python/Docker资源库中对应`atlases/AAL90/`。Inspect基于MNI类空间查询
 AAL/Brodmann；使用个人数据前确认配准与坐标对应。界面为英文，
-软件不限于人脑数据。Web 本机模式使用一个共享会话，适合受信任用户在个人电脑上运行。
+软件也支持其他物种的数据。[非人脑曲面资源](https://github.com/mingruixia/BrainNet-Viewer/tree/master/resources/atlases/nonhuman)提供狨猴 Nencki–Monash 左半球皮层的 BrainNet `.nv` 曲面和配套顶点标签。三版的加载步骤见[曲面手册](docs/manual/zh-CN/M06_Surface.md)。
+
+Web 本机模式使用一个共享会话，适合受信任用户在个人电脑上运行。
 随附启动器会实际测试GPU绘图，可用时选择GPU，否则使用CPU；容器需获分配GPU设备。未分配GPU的Compose配置使用CPU。
 停止或更新容器前，请保存便携 Scene。
 

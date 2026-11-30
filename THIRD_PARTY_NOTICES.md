@@ -45,6 +45,8 @@ No trademark licence, warranty, scientific-validity guarantee, or blanket permis
 | Shen278 | [Shen atlas distribution](https://www.nitrc.org/frs/download.php/5785/shenetal_neuroimage2013_funcatlas.zip) |
 | Schaefer100/200/400/1000Yeo7 | [Schaefer atlas and Yeo labels](https://github.com/ThomasYeoLab/CBIG/tree/master/stable_projects/brain_parcellation/Schaefer2018_LocalGlobal/Parcellations/MNI) |
 
+The [Nencki–Monash marmoset files](https://github.com/mingruixia/BrainNet-Viewer/tree/master/resources/atlases/nonhuman) come from the [Marmoset Brain Connectivity Atlas](https://www.marmosetbrain.org/nencki_monash_template). The GIFTI originals and the BrainNet Viewer `.nv` and `.txt` format conversions are distributed under [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/), as specified in the source archive. The resource directory includes attribution and the original notice.
+
 Source atlas volumes are separate from example connectivity. The repository and MATLAB archive contain `resources/atlases/`: AAL90 support files, AAL3v2, Glasser360, Power264, Shen278, and the four Schaefer resolutions with LUTs and source/license notices. Python and Docker contain the node/edge library and AAL90 support files; the other source volumes are available in the source archive.
 
 `AAL3v2.nii.gz` and `AAL3v2_labels.txt` are readable aliases for the files distributed in the AAL3v2 archive with AAL3v1 names. `Shen278_2mm.nii` is an alias for `fconn_atlas_150_2mm.nii`; 278 describes its represented labels. Renaming does not change voxels, label values, affine transforms, or atlas revision. The accompanying source-name record preserves the original names.
@@ -245,5 +247,3 @@ products or services of Licensee, or any third party.
 8. By copying, installing or otherwise using matplotlib,
 Licensee agrees to be bound by the terms and conditions of this License
 Agreement.
-
-
