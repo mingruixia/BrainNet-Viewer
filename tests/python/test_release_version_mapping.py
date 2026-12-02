@@ -118,6 +118,19 @@ class ReleaseVersionMappingTests(unittest.TestCase):
             tool = root.parents[1] / "tools/check_wheel_payload.py"
             tool.parent.mkdir(parents=True)
             tool.write_bytes(TOOL_PATH.read_bytes())
+            helper = TOOL_PATH.with_name("check_documentation.py")
+            (tool.parent / helper.name).write_bytes(helper.read_bytes())
+            from importlib.util import spec_from_file_location, module_from_spec
+            spec = spec_from_file_location("fixture_documentation", helper)
+            documentation = module_from_spec(spec)
+            spec.loader.exec_module(documentation)
+            fixture_repo = root.parents[1]
+            bundled = root / "brainnet_viewer/resources/documentation"
+            bundled.mkdir(parents=True)
+            for name in documentation.DOCUMENTS:
+                data = (TOOL_PATH.parents[1] / name).read_bytes()
+                (fixture_repo / name).write_bytes(data)
+                (bundled / name).write_bytes(data)
             result = subprocess.run(
                 [sys.executable, str(tool), str(wheel)],
                 capture_output=True, text=True, timeout=10,

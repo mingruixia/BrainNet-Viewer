@@ -27,6 +27,7 @@ class FormalPreparationTests(unittest.TestCase):
         matlab=TOOL.archive_inputs(files,"MATLAB")
         self.assertIn("BrainNetViewer.m",matlab)
         self.assertIn("THIRD_PARTY_NOTICES.md",matlab)
+        self.assertIn("CITATION.cff",matlab)
         self.assertNotIn("NOTICE_CODE.md",matlab)
         self.assertIn("resources/atlases/AAL90/aal.nii",matlab)
         for key in ("legacy/old.m","research/fiber.py","docs/internal/private.md",

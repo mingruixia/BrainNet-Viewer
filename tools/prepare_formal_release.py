@@ -12,10 +12,10 @@ from zipfile import ZipFile, ZIP_DEFLATED
 
 ROOT_FILES = {
     "README.md", "README.zh-CN.md", "CHANGELOG.md", "CHANGELOG.zh-CN.md",
-    "LICENSE", "THIRD_PARTY_NOTICES.md",
+    "LICENSE", "THIRD_PARTY_NOTICES.md", "CITATION.cff",
 }
 
-DOC_PREFIXES = ("docs/citation/", "docs/manual/", "docs/tutorials/", "docs/documentation/",
+DOC_PREFIXES = ("docs/manual/", "docs/tutorials/", "docs/documentation/",
                 "docs/python/", "docs/web/", "docs/compatibility/Surface_Format_Support.md")
 FORBIDDEN = {"research", "legacy", "archives", "releases", "tmp", ".git", ".server-secrets",
              "__pycache__", "internal", "architecture"}
@@ -102,6 +102,11 @@ def verify_complete_wheel(repo, wheel, version):
 
 def candidate_blockers(repo, version, dirty):
     problems = []
+    from check_documentation import verify_documentation
+    try:
+        verify_documentation(repo)
+    except (OSError, ValueError) as error:
+        problems.append(str(error))
     if dirty:
         problems.append("Source worktree is not clean")
     init = (repo / "src/python/brainnet_viewer/__init__.py").read_text(encoding="utf-8")

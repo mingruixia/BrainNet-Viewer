@@ -2,6 +2,9 @@
 
 ## Unreleased
 
+- Consolidate repository documentation and third-party notices; keep the root citation metadata and bundled documents in sync.
+- Keep the Web workspace available when bundled help pages fail to load, with a clear help availability message.
+
 - Upgrade pypdf to 6.21.4 to fix excessive memory use when parsing crafted PDF page trees (CVE-2026-119204).
 
 ## 2.0.0 — 2026-10-31

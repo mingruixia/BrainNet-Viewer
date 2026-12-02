@@ -170,4 +170,4 @@ guarantee a response deadline or a fixed support period.
 
 ## Licences and resource credits
 
-See [THIRD_PARTY_NOTICES](THIRD_PARTY_NOTICES.md) for resource provenance, attribution and the complete Matplotlib colormap licence. Machine-readable citation: [CITATION.cff](docs/citation/CITATION.cff).
+See [THIRD_PARTY_NOTICES](THIRD_PARTY_NOTICES.md) for resource provenance, attribution and the complete Matplotlib colormap licence. Machine-readable citation: [CITATION.cff](CITATION.cff).

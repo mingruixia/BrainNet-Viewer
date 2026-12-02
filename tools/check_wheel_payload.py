@@ -69,5 +69,7 @@ def verify_wheel_payload(wheel_path, source_root=None):
 if __name__ == "__main__":
     if len(sys.argv) != 2:
         raise SystemExit("Usage: check_wheel_payload.py WHEEL")
+    from check_documentation import verify_documentation
+    verify_documentation(Path(__file__).resolve().parents[1])
     count = verify_wheel_payload(sys.argv[1])
     print(f"Wheel payloads verified: {count}")
