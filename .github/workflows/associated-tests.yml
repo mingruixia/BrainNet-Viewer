@@ -21,8 +21,8 @@ jobs:
       matrix:
         python: ['3.11', '3.12']
     steps:
-      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
-      - uses: actions/setup-python@a26af69be951a213d495a4c3e4e4022e16d87065 # v5
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6
+      - uses: actions/setup-python@ece7cb06caefa5fff74198d8649806c4678c61a1 # v6
         with:
           python-version: '${{ matrix.python }}'
       - name: Install headless Mesa rendering libraries
@@ -42,7 +42,7 @@ jobs:
   container:
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6
       - run: docker build -f src/python/Dockerfile.web -t bnv-associated src/python
       - run: docker run -d --name bnv-associated -p 127.0.0.1:1031:1031 -e BNV_RENDER_BACKEND=cpu bnv-associated
       - name: HTTP startup, same-origin bootstrap and alien-origin refusal
@@ -58,10 +58,10 @@ jobs:
   matlab-reader:
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
-      - uses: matlab-actions/setup-matlab@aa8bbc7b76daa63c5d456d1430cbd6cb5b626ab4 # v2
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6
+      - uses: matlab-actions/setup-matlab@561cd5a9cb2e0fad85552fa38f63101ac36c8e17 # v3
         with:
           release: R2025a
-      - uses: matlab-actions/run-command@37b454c384483087929a3d652be474ba585a9659 # v2
+      - uses: matlab-actions/run-command@3a38b0a384acc7d5809d8ba153596caa17e91ae8 # v3
         with:
           command: addpath('tests/matlab'); runReviewNodeComments(pwd,fullfile(tempdir,'bnv-node-reader.json')); runLocalSceneContractCI(pwd,fullfile(tempdir,'bnv-local-scene-contracts')); r=runtests({'TestConstantEdgeLegend','TestFigureAnnotationEntries','TestNonhumanAtlasSurfaces'}); assert(all([r.Passed]) && ~any([r.Incomplete]))
