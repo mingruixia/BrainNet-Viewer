@@ -16,3 +16,6 @@ htmlcov/
 .vscode/
 .server-secrets/
 *.server.env
+
+# Local manuscript and submission materials
+/NatProtoc/
